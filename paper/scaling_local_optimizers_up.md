@@ -76,6 +76,9 @@ Both wings instantiate an arbitrary-depth predictive stack of $L$ layers with wi
    Here $x_{\text{pre}} = 0 \Rightarrow \Delta w = \Delta m = 0$ (exact presynaptic locality), and $e_{\text{loc}} = 0 \Rightarrow$ zero Hebbian drive (note: learned weight decay and consolidation updates can still remain non-zero at $e_{\text{loc}} = 0$ if selected by outer optimization).
 5. **Autonomous Output Gate $G_\omega$**: Reads scalar boundary/top-layer summaries and outputs $g_{\text{out}} = \text{relu\_tanh}(o) \in [0, 1)$, gating external emission $\mathbf{x}_0^{\text{out}} = g_{\text{out}} \cdot \hat{\mathbf{x}}_0$.
 
+> **Bitter-Lesson Disclosure — Physical Degrees of Freedom vs. Compute-Constrained MVP Scaffolds.**
+> While local multi-state synaptic memory (`w` plus slow internal state `m`; Fusi et al., 2005) and energy-constrained lateral inhibition are fundamental physical degrees of freedom, we explicitly note that **three specific mathematical forms above remain lightweight structural compromises chosen to make outer search tractable under single-GPU MVP compute budgets**: (i) hardcoding multiplicative `(1 - m)` attenuation rather than letting $L_\phi$ discover arbitrary `(w, m) → (Δw, Δm)` consolidation dynamics; (ii) using block-level $S_{\max}$ competition rather than emergent local excitatory/inhibitory (E/I) microcircuits; and (iii) isolating a separate scalar output gate $G_\omega$ rather than absorbing emission/motor thresholds directly into output neurons' $C_\theta$ (reducing 3-cell to 2-cell). We view all three as temporary scaffolds that **larger outer-loop compute and higher-capacity rules should systematically ablate and remove**.
+
 ### 3.2 Exact Implementation Comparison (Full Disclosure)
 
 Rather than claiming two identical codebases, **Table 1** documents the exact architectural differences between our two domain implementations:
