@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Scaling Local Optimizers Up},
+  pdfauthor={Edward}
+}
+
+\title{\textbf{Scaling Local Optimizers Up:}\\
+\large Zero-Retrain Ultra-Wide Transfer, Metabolic Regimes, Scaffold Removal, and Capacity Scaling in Kilobyte-Scale Local Plasticity Rules}
+\author{Edward \\
+\texttt{EdwardOptimization@gmail.com} \\
+\small Companion Code: \url{https://github.com/EdwardOptimization/scaling-local-optimizers-up} \\
+\small Embodied Wing: \url{https://github.com/EdwardOptimization/streamdna} \quad|\quad Language Wing: \url{https://github.com/EdwardOptimization/bilevel-llm}}
+\date{Version 0.4 — December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern deep learning predominantly scales \emph{static network weights} trained via global backpropagation, whereas learned-optimizer work (e.g., VeLO) scales \emph{global-gradient} update rules. We study a complementary paradigm inspired by the biological genomic bottleneck: \textbf{scaling compact, backprop-free \emph{local} optimizers ($1\text{--}16\text{ KB}$ of immutable rule parameters)} that govern continuous neural dynamics, sparse routing, local metaplastic synaptic updates, and output gating during a lifetime. Optimized via an outer bilevel loop---truncated meta-gradients, strictly backprop-free zero-order evolution (PGPE), or hybrid \texttt{Staged B $\to$ A}---these kilobyte rules initialize blank/random runtime networks that adapt strictly locally online with \textbf{zero inner-loop backpropagation and zero Softmax inside the plastic core}. Across two independent domains---continuous multimodal embodied streams (\texttt{StreamDNA v7.1 / v8.0}, C++17/CUDA FP64, zero runtime \texttt{malloc}) and streaming language (\texttt{Bilevel-LM v5 / v6 / v7}, PyTorch \texttt{no\_grad}, peripheral-free raw bytes plus an external frozen sentence-concept peripheral)---we report unfiltered all-seed ($n=3$, $\text{ddof}=1$) findings across four empirical scaling dimensions:
+(1) \textbf{zero-retrain ultra-wide deployment transfer} across \textbf{$32\times$ ($D=64 \to 2{,}048$)} in embodied control (\texttt{Vis\_B} $74.5\% \to 100.0\%$, $R^2=0.9994$; \texttt{WM\_Dist} $58.3\% \to 93.1\%$; $3.26\times$ real C++ sparse speedup; zero-shot 3D MuJoCo \texttt{VisR2} $+0.701 \to +0.861$) and \textbf{$64\times$ ($D=64 \to 4{,}096$)} in language (\texttt{256-Pair} continual recall $30.9\% \to 99.5 \pm 0.1\%$, $R^2=0.9981$; \texttt{512-Pair} $16.5\% \to 81.6\%$; \texttt{16-Doc} WikiText-2 $0.296 \to 0.725$, held-out extrapolation MAPE $1.48\%$; unseen Wikipedia open-ended clause generation $42.9\% \to 66.6\%$ F1);
+(2) \textbf{depth generalization ($L=2 \to 8$) and scaffold removal (\texttt{Pure-2-Cell})}, showing that deleting both hardcoded $(1-m)$ attenuation and the separate $G_\omega$ gate still solves Codex-audited leak-free $D=15$ one-shot delayed causal credit assignment ($95.0\% \to 3.1\%$ under reward reversal; \texttt{3-Cell} $77.5 \pm 21.7\%$, peak $98.8\% \to 0.0\%$);
+(3) \textbf{physical metabolic sparsity regimes} and autonomous output stopping; and
+(4) \textbf{rule-capacity scaling ($1 \to 16\text{ KB}$)}, where \texttt{v7 4 KB} pushes peripheral-free raw-byte streaming to \textbf{$4.432$ BPB ($Q4=4.02$ BPB)}, beating matched online \texttt{TTT-Linear} ($5.131$) and \texttt{Gated DeltaNet} ($5.129$) by $0.70$ BPB, while honestly revealing a \textbf{$4\text{--}8\text{ KB}$ fixed-environment saturation boundary} that motivates co-scaling ecological complexity with demand-driven neutral gene duplication.
+\end{abstract}
+
+\section{Introduction}
+Scaling laws for neural networks~\cite{kaplan2020,hoffmann2022} have largely been established under offline global backpropagation updating static weights frozen at deployment. Even large-scale learned optimizers such as VeLO~\cite{metz2022} consume global backpropagated gradients. Biological brains invert this division of labor through a \emph{genomic bottleneck}~\cite{zador2019}: outer evolution compresses developmental and local plasticity rules into a compact immutable genome, while each individual grows and adapts adult synapses strictly online using local activity, prediction residuals, and physical homeostatic signals.
+
+Building directly on 35 years of evolved and meta-learned local plasticity~\cite{bengio1990,miconi2018,najarro2020,kirsch2021}, we ask: \textbf{if a backprop-free local optimizer is parameterized as a kilobyte-scale program decoupled from runtime dimensions, how does online performance behave as we scale runtime width $D$, depth $L$, metabolic pressure, and rule capacity $|\text{DNA}|$?}
+
+\paragraph{Explicit Non-Claims and Disclosures.}
+(i) Inside our plastic brain cores (\texttt{streamdna\_v7/v8.hpp} and \texttt{continuous\_brain\_v5/v6/v7.py}), there is strictly zero backpropagation, zero Softmax, zero attention, and zero token embeddings.
+(ii) On the language wing, the raw byte tracks ($D_0=8$ and $D_0=256$) are 100\% peripheral-free end-to-end, whereas the 64D sentence-concept track uses an \emph{external, frozen} backprop-trained Transformer autoencoder strictly outside the plastic core to map text to/from $\mathbf{z} \in S^{63}$ (analogous to Meta's Large Concept Models~\cite{barrault2024}).
+(iii) We explicitly report runtime plastic synapse counts alongside genotype byte size ($393\text{K}$ plastic weights at $D=512$ vs.\ $495\text{K}$ static weights in the reference Transformer), dead seeds, negative ablations, and remaining Bitter-Lesson scaffolds.
+
+\section{Method: Shared Local-Optimizer Family and Anti-Crutch Audits}
+\subsection{3-Cell Baseline and Pure-2-Cell Scaffold Ablation}
+Both wings instantiate an $L$-layer asymmetric predictive-coding stack ($W_{\text{bu}} \neq W_{\text{td}}^\top$) with zero Layer-0 feedback loopback, initialized with random bottom-up projections and strictly zero top-down predictors $W_{\text{td}} = 0$. The baseline 3-cell rule $\Theta = (\theta, \phi, \omega)$ comprises:
+\begin{enumerate}
+  \item \textbf{Neuron Cell $C_\theta$}: Maps local membrane state, bottom-up/top-down drives, firing rate, and residual summaries to leak $\lambda_k$, drive, threshold, and spontaneous noise.
+  \item \textbf{Local 3-Factor Metaplastic Synapse Cell $L_\phi$}: For active presynaptic units ($x_{\text{pre}} > 0$), computes $(\Delta w, \Delta m)$ from strictly local pre/post/trace signals:
+  \[
+    \Delta w_{\text{raw}} = (1 - m)\,\tanh(|x_{\text{pre}}|)\Big(\tanh(e_{\text{loc}})\tanh(o_0) - \text{relu\_tanh}(o_1)\,w\Big), \quad
+    \Delta m_{\text{raw}} = \tanh(|x_{\text{pre}}|)\tanh(o_2).
+  \]
+  \item \textbf{Autonomous Output Gate $G_\omega$}: Emits $g_{\text{out}} = \text{relu\_tanh}(o) \in [0, 1)$, gating external output $\mathbf{x}_0^{\text{out}} = g_{\text{out}}\hat{\mathbf{x}}_0$.
+\end{enumerate}
+
+\paragraph{Bitter-Lesson Scaffold Disclosure and \texttt{Pure-2-Cell} (\texttt{StreamDNA v8.0}).}
+We explicitly disclose three compute-constrained MVP priors in the 3-cell baseline: hardcoded $(1-m)$ attenuation, block-level $S_{\max}$ competition, and a separate $G_\omega$ gate. In \texttt{StreamDNA v8.0} (\texttt{-DSD8\_PURE\_2CELL=1}), we directly ablate \emph{both} $(1-m)$ and $G_\omega$ (absorbing motor gating into $C_\theta$), leaving only two homogeneous cells ($C_\theta$ vertex + $L_\phi$ edge) with symmetric DNA-learned dual eligibility traces $(E_f, E_s)$.
+
+\subsection{Automated Leakage, Invariance, and Adversarial Gate-0 Audits}
+Both repositories enforce automated pre-training gates (\texttt{test\_anti\_crutch.py} 7/7, \texttt{test\_anti\_crutch\_v8.py} 10/10, \texttt{test\_anti\_crutch\_lm.py} 6/6, \texttt{test\_anti\_crutch\_v7.py} 7/7) verifying zero Softmax/Attention/NLMS, smooth boundary Lipschitz bounds, exact boundary wire permutation equivariance ($<10^{-11}$ FP64 / $<10^{-7}$ FP32), zero runtime \texttt{malloc}, and $0.00\text{e+00}$ deployment/snapshot parity. For \texttt{StreamDNA v8.0}, an independent adversarial Gate-0 auditor caught and closed nine subtle benchmark and implementation shortcuts (including demonstration-order leakage, state-rewind planning, reward-blind one-shot avoidance, and doubled STE gradients) prior to GPU training.
+
+\section{Empirical Results Across Four Scaling Dimensions}
+All metrics below report unfiltered $n=3$ independent outer seeds (\texttt{101, 202, 303}, mean $\pm$ sample SD, $\text{ddof}=1$) under \texttt{torch.no\_grad()} or native IEEE FP64.
+
+\subsection{Dimension 1: Zero-Retrain Ultra-Wide Transfer ($32\times$ Embodied, $64\times$ Language)}
+
+\paragraph{Embodied Wing (\texttt{StreamDNA v7.1}, $2.50\text{ KB}$, $D = 64 \to 2{,}048$, $36$ FP64 lives/width).}
+Trained strictly at $48\text{D}$ and widened $32\times$ with zero retraining and zero runtime \texttt{malloc} (Figure~\ref{fig:v71_scale}), Gate-1 visual accuracy climbs \texttt{Vis\_B} $74.5\% \to 100.0\%$ ($R^2 = 0.9994$, held-out $D \le 512 \to \{1024, 2048\}$ MAE $0.004$), \texttt{Vis\_O} $69.9\% \to 97.7\%$ ($R^2=0.9916$), \texttt{WM\_Dist} $58.3\% \to 93.1\%$ ($+34.8\text{ pp}$, $R^2=0.9804$, MAE $0.017$), and 12-object \texttt{PostRd\_Hard} $3.7\% \to 64.8\%$ at $D=1024$ ($58.3\%$ at $D=2048$). Active block fraction drops monotonically $59.2\% \to 47.2\%$, delivering a \textbf{$3.26\times$ real C++ wall-clock speedup} at $D=2048$ ($55.2$ vs.\ $180.3\text{ ms/tick}$; $3.24\text{ ms/tick}$ pure inference). Dropped zero-shot into \textbf{real 3D MuJoCo quadruped physics (\texttt{Gate-2})}, the same frozen Gate-1 genome scales 3D visual prediction \texttt{VisR2} $+0.701 \to +0.861$ and valence correlation \texttt{ValCorr} $+0.183 \to +0.504$ (outperforming the Gate-2-evolved champion while running $2.1\times$ faster), achieving $97.2\%\text{--}100.0\%$ cliff avoidance (\texttt{fell} $=0\%$) with $0\%$ full-course zero-planner pass.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../figures/fig_v71_deployment_scaling.png}
+  \caption{\textbf{Embodied $32\times$ Zero-Retrain Deployment Scaling (\texttt{StreamDNA v7.1}, $2.50\text{ KB}$, $D=64 \to 2{,}048$, FP64, $0$ \texttt{malloc}).} Monotonic visual/working-memory power laws with held-out extrapolation, self-sparsification yielding $3.26\times$ C++ speedup, and zero-shot 3D MuJoCo scaling.}
+  \label{fig:v71_scale}
+\end{figure}
+
+\paragraph{Language Wing (\texttt{Bilevel-LM v6/v7}, $2\text{--}4\text{ KB}$, $D = 64 \to 4{,}096$, $64\times$ width).}
+On unseen \texttt{wiki\_test} open-ended English clause generation (\texttt{Gate 4c}, no candidate bank, post-wipe $u=h=0$), frozen \texttt{v6 Base} ($2.03\text{ KB}$) climbs monotonically across $D = 128 \to 1{,}024$: Token F1 $42.9\% \to 53.8\% \to 66.2\% \to 66.6\%$ ($R^2=0.9648$), \texttt{ExactNN} $79.9\% \to 97.2\%$ ($R^2=0.9980$), and \texttt{HL64} continual recall $79.0\% \to 99.7 \pm 0.2\%$ ($R^2=0.9973$). Extending to a \textbf{$64\times$ ultra-wide sweep ($D = 64 \to 4{,}096$, Figure~\ref{fig:uw64} \& Table~\ref{tab:uw64})} on locked \texttt{v7 4 KB} (trained strictly at $D=64$) scales \texttt{256-Pair} 4-domain conflicting recall from $30.9\% \to \mathbf{99.5 \pm 0.1\%}$ ($R^2=0.9981$, held-out $D \le 1024 \to \{2048, 4096\}$ MAE $0.038$), \texttt{512-Pair} from $16.5\% \to \mathbf{81.6 \pm 15.4\%}$ ($R^2=0.9933$), and \texttt{16-Doc} real \texttt{WikiText-2} continual recall to $0.672$ (\texttt{4 KB}, $R^2=0.9982$) and \textbf{$0.725 \pm 0.020$} (\texttt{2 KB}, $R^2=0.9971$, held-out extrapolation MAPE \textbf{$1.48\%$}). On single-pass $T=1{,}024$ raw \texttt{Byte-256} streams, \texttt{v7 4 KB} reaches \textbf{$4.432$ BPB ($Q4=4.02$)} at $D=256\text{--}512$ ($393\text{K}$ plastic weights) before incurring a mild warm-up tax at $D=2048\text{--}4096$ ($4.640 / 4.717$ BPB) where millions of blank synapses cannot saturate in $1{,}024$ bytes.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{$64\times$ Zero-Retrain Ultra-Wide Deployment Scaling (\texttt{Bilevel-LM v7 4 KB}, $4{,}136\text{ B}$, trained only at $D=64$, $n=3$, $\text{ddof}=1$).} Held-out power-law fits trained strictly on $D \le 1024$ predict $D=2048, 4096$ with $3.1\text{--}3.9\%$ MAPE.}
+\label{tab:uw64}
+\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Width $D$ & \texttt{256-Pair} Top-1 & \texttt{256-Pair} Cos & \texttt{512-Pair} Top-1 & \texttt{16-Doc} Wiki & \texttt{Byte256} BPB ($Q4$) & Learn/Inf (ms/t) & VRAM \\
+\midrule
+$64$   & $30.9 \pm 9.3\%$ & $0.310$ & $16.5 \pm 2.3\%$ & $0.343 \pm 0.027$ & $4.483$ ($4.10$) & $5.7 / 3.9$ & $36\text{ MB}$ \\
+$128$  & $46.5 \pm 18.4\%$ & $0.398$ & $27.5 \pm 7.6\%$ & $0.413 \pm 0.021$ & $4.435$ ($4.05$) & $5.7 / 3.8$ & $57\text{ MB}$ \\
+$256$  & $61.3 \pm 27.8\%$ & $0.488$ & $42.1 \pm 24.1\%$ & $0.485 \pm 0.024$ & $\mathbf{4.432}$ ($4.03$) & $5.3 / 3.5$ & $166\text{ MB}$ \\
+$512$  & $71.7 \pm 24.4\%$ & $0.580$ & $51.4 \pm 35.7\%$ & $0.550 \pm 0.010$ & $4.475$ ($\mathbf{4.02}$) & $7.5 / 4.5$ & $631\text{ MB}$ \\
+$1024$ & $81.6 \pm 16.1\%$ & $0.661$ & $58.6 \pm 35.4\%$ & $0.604 \pm 0.012$ & $4.566$ ($4.07$) & $15.8 / 8.7$ & $1.48\text{ GB}$ \\
+$2048$ & $94.1 \pm 4.7\%$ & $0.731$ & $68.1 \pm 27.3\%$ & $0.646 \pm 0.031$ & $4.640$ ($4.09$) & $43.6 / 11.6$ & $2.46\text{ GB}$ \\
+$\mathbf{4096}$ & $\mathbf{99.5 \pm 0.1\%}$ & $\mathbf{0.781}$ & $\mathbf{81.6 \pm 15.4\%}$ & $\mathbf{0.672 \pm 0.042}$ & $4.717$ ($4.19$) & $133.8 / 15.8$ & $4.91\text{ GB}$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Power-Law $R^2$}} & $\mathbf{0.9987}$ & $\mathbf{0.9933}$ & $\mathbf{0.9982}$ & \multicolumn{3}{r@{}}{\textbf{2 KB \texttt{16-Doc} $D=4096$: $0.725$ ($R^2=0.9971$, MAPE $1.48\%$)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../figures/fig9_ultrawide_64x_scaling.png}
+  \caption{\textbf{Language $64\times$ Zero-Retrain Ultra-Wide Deployment Scaling (\texttt{Bilevel-LM v7}, $D=64 \to 4{,}096$, \texttt{no\_grad}).} Monotonic continual-memory power laws with held-out extrapolation across $256$-pair, $512$-pair, and $16$-doc WikiText-2, alongside the short-horizon $T=1{,}024$ raw-byte trade-off.}
+  \label{fig:uw64}
+\end{figure}
+
+\subsection{Dimension 2: Depth Transfer ($L=2\text{--}8$) and \texttt{Pure-2-Cell} Causal Attribution}
+In \texttt{Bilevel-LM v6/v7}, frozen rules transfer stably across $L=2 \to 8$ without collapse ($63.9\text{--}68.1\%$ on \texttt{gap=6}), yet our causal \texttt{No-TD} ablation ($W_{\text{td}}=0$ for $l \ge 1$) yields statistically zero \texttt{td\_gain} ($\in [-1.4\%, +1.6\%]$), transparently proving that shallow membrane persistence solves current depth benchmarks rather than multi-hop top-down modulation. In \texttt{StreamDNA v7.1}, transferring $L_3 \to L_4$ preserves $100\%$ sequence/OOD accuracy while exhibiting a $-13.9\text{ pp}$ novel-vision gap.
+
+In \textbf{\texttt{StreamDNA v8.0} ($4{,}096\text{ B}$, Codex Gate-0 Audited $10/10$ PASS, Table~\ref{tab:v8})}, adding symmetric DNA-learned eligibility traces $(E_f, E_s)$ solves hardened leak-free $D=15$ one-shot delayed causal attribution with unit-norm distractors: \texttt{3-Cell} reaches \textbf{$77.5 \pm 21.7\%$} (seed \texttt{303} $98.8\%$), inverting to \textbf{$10.8\%$} under reward reversal ($-66.7\text{ pp}$) and $0.0\%$ under internal motor-gate closure, while boosting Gate-1 \texttt{L4\_Deep WM\_Dist} by $+13.9\text{ pp}$ to $61.1\%$. Crucially, \textbf{\texttt{Pure-2-Cell}} (deleting \emph{both} $(1-m)$ and $G_\omega$) proves existentially that two homogeneous cells suffice: $62.5 \pm 23.3\%$ (seed \texttt{303} \textbf{$95.0\% \to 3.1\%$} under reward reversal, $0.0\%$ closed gate, Gate-1 \texttt{SeqAcc} $92.4\%$, $0$ \texttt{malloc}). Honestly disclosed boundaries: without $(1-m)$, single-stage cold-start seed variance rises, and under 35-distractor multi-cue overwriting ($D=3\text{--}36$), passive scalar EMA traces remain at $25\text{--}32\%$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{StreamDNA v8.0} Leak-Free $D=15$ One-Shot Causal Attribution \& Scaffold Removal (\texttt{3-Cell} vs.\ \texttt{Pure-2-Cell}, $4{,}096\text{ B}$, FP64, $n=3 \times 40 = 120$ lives/geom, $0$ \texttt{malloc}).}}
+\label{tab:v8}
+\small
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Arm & Geometry & \texttt{1-Shot D=15} (Peak) & Rew.\ Removed & Rew.\ Shuffled & Rew.\ Reversed & Gate Closed & Active \\
+\midrule
+\texttt{3-Cell} & \texttt{L3\_Std} & $75.4 \pm 28.4\%$ ($98.8\%$) & $44.8\%$ & $45.4\%$ & $\mathbf{12.7\%}$ ($0.0\%$) & $\mathbf{0.0\%}$ & $54.9\%$ \\
+\texttt{3-Cell} & \texttt{L3\_Wide} & $\mathbf{77.5 \pm 21.7\%}$ ($96.2\%$) & $41.9\%$ & $45.2\%$ & $\mathbf{10.8\%}$ ($1.2\%$) & $\mathbf{0.0\%}$ & $57.0\%$ \\
+\texttt{Pure-2-Cell} & \texttt{L3\_Std} & $59.6 \pm 32.1\%$ ($\mathbf{95.0\%}$) & $38.1\%$ & $40.0\%$ & $\mathbf{21.5\%}$ ($3.1\%$) & $\mathbf{0.0\%}$ & $31.6\%$ \\
+\texttt{Pure-2-Cell} & \texttt{L3\_Wide} & $62.5 \pm 23.3\%$ ($89.4\%$) & $41.5\%$ & $44.6\%$ & $\mathbf{26.2\%}$ ($6.2\%$) & $\mathbf{0.0\%}$ & $37.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dimension 3: Metabolic Sparsity Regimes and Learned Output Stopping}
+Sweeping unconditional energy penalty $-c_{\text{ATP}}\cdot\text{act\_frac}$ across $\{-2.5, -5.0, -8.0\}$ in frozen \texttt{StreamDNA v7.1} exposes a sharp phase transition: dense co-activation ($\sim 98\%$), an intermediate sweet spot (\texttt{G1-r5}, $53.6\text{--}57.3\%$ active, high vision + \texttt{WM\_Dist}), and extreme 1-of-8 winner-take-all starvation ($33\text{--}40\%$ active, \texttt{WM\_Dist} $= 0\%$). In \texttt{Bilevel-LM v6}, removing external denoising schedules reveals capacity-dependent autonomous stopping: \texttt{Small} emits on tick $1.00$, whereas \texttt{Large} ($4.02\text{ KB}$) autonomously waits $2.00$ ticks across $3/3$ seeds with $100.0\%$ fallback-free gated emission.
+
+\subsection{Dimension 4: Rule Capacity ($1 \to 16\text{ KB}$), Modern Baselines, and Saturation Boundary}
+Comparing \texttt{Bilevel-LM v6} against modern online and offline baselines on matched streams (Table~\ref{tab:baselines}, Figures~\ref{fig:v6}--\ref{fig:v7_16kb}):
+(1) Frozen \texttt{v6 Base} ($2.03\text{ KB}$) beats both \textbf{\texttt{TTT-Linear}} and \textbf{\texttt{Gated DeltaNet}} across streaming \texttt{C64}, raw bytes, Gate 2a Earliest A ($+0.776$ vs.\ $+0.585 / +0.510$), and Gate 4c unseen Wiki OpenGen ($66.2\%$ vs.\ $26.4\% / 44.7\%$ F1), and still beats \texttt{Delta} under \textbf{Always-Learning (\texttt{learn=True} every tick: $+0.666$ vs.\ $+0.494$)}.
+(2) Honest losses: $O(D^2)$ non-local \texttt{Online RLS} wins linear-associative recall ($89.2\%$ F1) while degrading on streaming text ($+0.141$); an offline $495\text{K}$-param backprop Transformer wins static byte prediction ($3.130$ BPB) yet collapses to $0.0\%$ ExactNN after context reset.
+(3) In \texttt{v7} (\texttt{Staged B $\to$ A}, $D_0=256$ raw bytes), scaling $1 \to 2 \to 4\text{ KB}$ monotonically improves \texttt{L3 BPB} ($4.691 \to 4.627 \to \mathbf{4.544 \pm 0.036}$, $Q4=4.172$, beating \texttt{TTT-Linear} $5.131$ and \texttt{Gated DeltaNet} $5.129$ by $0.585$ BPB) and Gate 2a retention ($60.5\% \to 85.6\%$ at $8\text{ KB}$), while \textbf{$8 \to 16\text{ KB}$ from scratch plateaus ($4.693 / 4.722$ BPB)}---demonstrating empirically that scaling DNA beyond $4\text{--}8\text{ KB}$ requires co-scaling ecological complexity with demand-driven neutral gene duplication.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Head-to-Head Modern Baselines \& \texttt{v7} $1\text{--}16\text{ KB}$ Capacity Scaling (\texttt{Bilevel-LM}, matched streams, $n=3$).}}
+\label{tab:baselines}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System / Rule Size & \texttt{C64} Cos & Raw Byte BPB ($D_0=8 / 256$) & Gate 2a Earliest A & Gate 2b 4-Doc & Gate 4c F1 / ExactNN \\
+\midrule
+\texttt{v6 Base (2.03 KB)} & $+0.254$ & $6.22$ / --- & $\mathbf{+0.776}$ (AL: $+0.666$) & $+0.576$ (1KB: $\mathbf{+0.711}$) & $\mathbf{66.2\%}$ / $95.8\%$ \\
+\texttt{v7 4 KB} ($D_0=256$) & $+0.276$ & --- / $\mathbf{4.544}$ ($D_{256}$: $\mathbf{4.432}$) & $+0.822$ ($99.7\%$) & $+0.666$ & --- \\
+\texttt{v7 8 KB / 16 KB} & $+0.267$ & --- / $4.693$ / $4.722$ & $+0.845 / +0.825$ & $+0.707 / +0.699$ & --- \\
+\texttt{TTT-Linear}~\cite{sun2024} & $+0.238$ & $6.02$ / $5.131$ & $+0.585$ & $+0.551$ & $26.4\%$ / $87.5\%$ \\
+\texttt{Gated DeltaNet}~\cite{yang2024} & $+0.236$ & $6.15$ / $5.129$ & $+0.510$ & $+0.603$ & $44.7\%$ / $100.0\%$ \\
+\texttt{Online RLS} ($O(D^2)$) & $+0.141$ & $6.59$ / --- & $\mathbf{+0.827}$ & $+0.702$ & $\mathbf{89.2\%}$ / $100.0\%$ \\
+\texttt{Transformer} ($495\text{K}$) & $\mathbf{+0.333}$ & $\mathbf{3.130}$ & $-0.006$ (post-reset) & $+0.312$ & $7.1\%$ / $0.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/fig6_bptt_vs_pgpe_scaling.png}
+  \caption{\textbf{Outer-Loop Optimization (\texttt{v5} Truncated BPTT vs.\ \texttt{v6} Zero-Order PGPE Across Four Scaling Axes).} Zero-order PGPE eliminates dead-seed collapses ($9/9$ live) and lifts Gate 4c OpenGen by $+37.5\text{ pp}$.}
+  \label{fig:v6}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/fig7_reviewer_defusal.png}
+  \caption{\textbf{5-Part Strengthening Suite:} matched power laws, Always-Learning control, modern baselines (\texttt{TTT-Linear}, \texttt{Gated DeltaNet}, \texttt{Online RLS}, Transformer), controlled multimodal ambiguity cost ($M=1\to 4$, $+40.2\text{ pp}$), and \texttt{FP16/BF16/INT8/INT4} plasticity quantization.}
+  \label{fig:defusal}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/fig8_v7_deep_bpb_and_16kb_scaling.png}
+  \caption{\textbf{\texttt{Bilevel-LM v7} Capacity Scaling ($1 \to 16\text{ KB}$, \texttt{Staged B $\to$ A}) and Raw \texttt{Byte-256} BPB.} Monotonic gains through $4\text{ KB}$ ($4.544$ BPB, beating \texttt{TTT-Linear}/\texttt{Gated DeltaNet}) followed by fixed-environment saturation at $8\text{--}16\text{ KB}$.}
+  \label{fig:v7_16kb}
+\end{figure}
+
+\section{Hypotheses, Systems Outlook, and Genotype-Bottleneck Safety}
+\paragraph{Multimodal Ambiguity-Cost Test (Zero Encoder Confound).}
+Holding a 16-concept latent task fixed and increasing correlated continuous sensory channels $M \in \{1, 2, 3, 4\}$ (Figure~\ref{fig:defusal}) drops passes-to-80\% from $>16 \to 6.3$ ($>2.7\times$ faster) and lifts post-wipe Top-1 from $37.9\% \to 78.1\%$ ($+40.2\text{ pp}$).
+
+\paragraph{Low-Precision Plasticity.}
+Testing live $(W, M)$ quantization on frozen \texttt{v6 Base}: \texttt{FP16/BF16} are 100\% lossless; \texttt{INT8} (+ stochastic rounding) retains $73.5\%$ raw bytes and $76.5\%$ Top-1 (\texttt{INT8-RN} Earliest A $+0.769$); post-hoc \texttt{INT4} collapses on 64D metaplasticity (human synapses carry $\sim 4.7$ bits $\approx 26$ states~\cite{bartol2015}).
+
+\paragraph{Genotype-Bottleneck Safety Conjecture.}
+Evolutionary outer loops are \emph{not} automatically safe (facing mesa-optimization~\cite{hubinger2019}, goal misgeneralization, and online data poisoning). However, isolating a frozen, auditable $1\text{--}4\text{ KB}$ local homeostatic rule---preventing lifetime rule self-modification, which historically causes double non-stationarity---shifts alignment from reverse-engineering $10^{11}$ reward-hacked static weights toward auditing a kilobyte rule and designing honest developmental environments.
+
+\section{Limitations and Next Frontier (\texttt{StreamDNA v9})}
+Our key open boundaries---stationary-task saturation beyond $4\text{--}8\text{ KB}$, zero \texttt{td\_gain} on current depth probes, passive EMA interference under 35 distractors, and remaining MVP priors ($S_{\max}$, $c_{\text{time}}$)---directly motivate \texttt{StreamDNA v9} (\texttt{docs/V9\_BITTER\_LESSON\_PHYLOGENY.md}): an immutable, index-symmetric \texttt{Pure-2-Cell} self-growing dormant cell pool evolved strictly under physical energy conservation via demand-driven neutral gene duplication across a unified continuous 2D physics-and-acoustics universe, tested zero-shot on 3D MuJoCo and continuous audio-visual streams.
+
+\begin{thebibliography}{15}
+\small
+\bibitem{barrault2024} Barrault et al. (2024). Large Concept Models. \emph{arXiv:2412.08821}.
+\bibitem{bartol2015} Bartol et al. (2015). Nanoconnectomic upper bound on the variability of synaptic plasticity. \emph{eLife}.
+\bibitem{bengio1990} Bengio, Bengio \& Cloutier (1990). Learning a synaptic learning rule. \emph{IJCNN}.
+\bibitem{hoffmann2022} Hoffmann et al. (2022). Training compute-optimal large language models. \emph{NeurIPS}.
+\bibitem{hubinger2019} Hubinger et al. (2019). Risks from learned optimization in advanced machine learning systems. \emph{arXiv:1906.01820}.
+\bibitem{kaplan2020} Kaplan et al. (2020). Scaling laws for neural language models. \emph{arXiv:2001.08361}.
+\bibitem{kirsch2021} Kirsch \& Schmidhuber (2021). Meta learning backpropagation and improving it (VSML). \emph{NeurIPS}.
+\bibitem{metz2022} Metz et al. (2022). VeLO: Training versatile learned optimizers by scaling up. \emph{arXiv:2211.09760}.
+\bibitem{miconi2018} Miconi et al. (2018). Differentiable plasticity. \emph{ICML}.
+\bibitem{najarro2020} Najarro \& Risi (2020). Meta-learning through Hebbian plasticity in random networks. \emph{NeurIPS}.
+\bibitem{sun2024} Sun et al. (2024). Learning to (learn at test time): RNNs with expressive hidden states (TTT). \emph{ICML}.
+\bibitem{yang2024} Yang et al. (2024). Parallelizing linear transformers with the delta rule over sequence length (Gated DeltaNet). \emph{NeurIPS/ICLR 2025}.
+\bibitem{zador2019} Zador (2019). A critique of pure learning and what artificial neural networks can learn from animal brains. \emph{Nature Communications}.
+\end{thebibliography}
+
+\end{document}
