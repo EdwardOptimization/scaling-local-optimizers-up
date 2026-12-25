@@ -1,6 +1,7 @@
 # Scaling Local Optimizers Up
 
-📄 **Flagship Paper (`v1.0`)**: [**PDF (`paper/scaling_local_optimizers_up.pdf`)**](paper/scaling_local_optimizers_up.pdf) · [**Markdown (`paper/scaling_local_optimizers_up.md`)**](paper/scaling_local_optimizers_up.md) · [**LaTeX (`paper/scaling_local_optimizers_up.tex`)**](paper/scaling_local_optimizers_up.tex) · **Phylogeny Spec**: [`docs/V9_BITTER_LESSON_PHYLOGENY.md`](docs/V9_BITTER_LESSON_PHYLOGENY.md)
+📄 **Flagship Paper (`v1.0`)**: [**PDF (`paper/scaling_local_optimizers_up.pdf`)**](paper/scaling_local_optimizers_up.pdf) · [**Markdown (`paper/scaling_local_optimizers_up.md`)**](paper/scaling_local_optimizers_up.md) · [**LaTeX (`paper/scaling_local_optimizers_up.tex`)**](paper/scaling_local_optimizers_up.tex)  
+🧭 **How We Got Here (45-Day Research Journey)**: [**English (`RESEARCH_JOURNEY.md`)**](RESEARCH_JOURNEY.md) · [**中文演进纪实 (`docs/RESEARCH_JOURNEY.zh-CN.md`)**](docs/RESEARCH_JOURNEY.zh-CN.md) · **Phylogeny Spec**: [`docs/V9_BITTER_LESSON_PHYLOGENY.md`](docs/V9_BITTER_LESSON_PHYLOGENY.md)
 
 ### 4-Repository Research Program
 | Role | Repository | Core Focus & Key Artifact |
