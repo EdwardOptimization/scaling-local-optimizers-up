@@ -2,11 +2,11 @@
 
 本目录是跨四个研究仓库的**总控知识库（Cross-Repository Knowledge Wiki）**，继承 `basic_mind/wiki` 的“判断入页、原件留盘、反例单列、先读后动”约定，解决静态冻结权重 LLM 在长周期多线科研中因上下文压缩（Context Compaction）丢失精确实验基线、反例教训与协作分工的问题。
 
-- **四仓分工**：
-  1. **`scaling-local-optimizers-up`**（本仓）：旗舰总纲大论文（*Scaling Local Optimizers Up*）与跨仓知识总账本；
-  2. **`streamdna`**：具身纯物理系统发生（`S1→S6`）与 3D MuJoCo 跨宇宙零重训迁移正式论文；
-  3. **`bilevel-llm`**：零 Softmax / 零反传流式语言学习、稳态代谢生存与无层 `StreamLM` 技术报告；
-  4. **`basic-mind`**：亚千字节 3D 断肢自愈、多指灵巧手与 `16 kHz` 内心独白技术报告（其单仓历史实验卡 `1P–92P` 封存于 `basic_mind/wiki/`，受保护不改动）。
+- **四仓两级联邦 Wiki 职责切分**：
+  1. **`scaling-local-optimizers-up/wiki/`**（本仓 · 总控旗舰层）：跨仓科学总纲、四条局部尺度不变律、四仓冻结基线对比、Bitter-Lesson 脚手架总账本与论文矩阵（不堆放单仓阶段参数细则）；
+  2. **`streamdna/wiki/`**（具身演化分册）：`S1→S6` 六阶段物理生态规范、3D MuJoCo 跨宇宙盲考协议与 `v7.1 → v9.4` 带 SHA-256 指纹的逐版实验卡（`python3 -IB wiki/tools/wiki.py focus|stages|notes|check`）；
+  3. **`bilevel-llm/wiki/`**（连续代谢语言分册）：稳态代谢+付费繁育做功原理、`L1→L4` 全双工心流与 `Arm A/B/C` 主体分辨协议、待拆灰色脚手架清单及 `v5 → v10` 逐版实验卡（`python3 -IB wiki/tools/wiki.py focus|stages|notes|check`）；
+  4. **`basic-mind/wiki/`**（3D 身体与语音分册）：亚千字节 3D 断肢自愈、`24-DoF` 灵巧手与 `16 kHz` 内心独白阶段规范、负结果/解释器边界与技术报告封版卡（本地研究主库 `basic_mind/wiki/` 已完整核收 `1P–97P` 共 127 页 + 705 份原件 SHA-256 指纹清零并通过第十二组五轮纠偏；公开仓同步配备轻量只读 `wiki/`）。
 
 ## 核心活页
 

@@ -9,7 +9,7 @@
 | `scaling-local-optimizers-up` | `main` | 旗舰大论文 `v1.0` + 45 天研究演进纪实 + 跨仓 Knowledge Wiki |
 | `streamdna`（具身线） | `research/v93-complete-mup` @ `192f206`（已完结）<br>`research/v94-event-atp-scaling` @ `87bd67d`（运行中） | `v9.3` 完成双臂 `S1→S6` + `n=128` 3D MuJoCo 盲测（`Hand16` `768/768` 局 `100%` 掌心保持，$\Delta L_\phi$ 峰值 `+40.35`）；`v9.4` Batch 1 已完成（`S6` 隐藏神经元增益 `+8.17` 分），Batch 2 `no_dendrite` 对照运行中 |
 | `bilevel-llm`（语言线） | `research/v8-metabolic-text-survival` @ `43e8fa1`（已完结）<br>`research/v9-pure2cell-flow-duplex` @ `91055f0`（已完结） | `v8` 实锤稳态代谢+做功导出全面击败 Next-Token CE（突变覆写 `70.0% vs 6.8%`）与 Full-KV Transformer（`0.0%`）；`StreamLM v9` 完成无层 `1,120 B` `Pure-2-Cell` 全双工三臂实验；`StreamLM v10` 正在运行中 |
-| `basic-mind`（3D 身体与语音） | `92P` + `S2/S3/Omni` 封存基线 | `252–552 B` 3D 断肢自愈（$p = 5.02\times 10^{-5}$）、`24-DoF` 灵巧手与 `16 kHz` 内心独白已封存，单仓 `basic_mind/wiki/` 保持只读保护 |
+| `basic-mind`（3D 身体与语音） | `main` @ `6bca6a3` · 单仓 Wiki `97P` 封存基线 | `240–552 B` 3D 断肢自愈（$p = 5.02\times 10^{-5}$）、`M=8→64` 零重训扩容、`24-DoF` 灵巧手与 `16 kHz` 内心独白已归档至 `basic_mind/wiki/`（`93M–97P`，`drift=0`，`108/108` 单测通过）并封版停驻 |
 
 ---
 
