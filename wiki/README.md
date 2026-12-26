@@ -5,12 +5,12 @@
 - **四仓两级联邦 Wiki 职责切分**：
   1. **`scaling-local-optimizers-up/wiki/`**（本仓 · 总控旗舰层）：跨仓科学总纲、四条局部尺度不变律、四仓冻结基线对比、Bitter-Lesson 脚手架总账本与论文矩阵（不堆放单仓阶段参数细则）；
   2. **`streamdna/wiki/`**（具身演化分册）：`S1→S6` 六阶段物理生态规范、3D MuJoCo 跨宇宙盲考协议与 `v7.1 → v9.4` 带 SHA-256 指纹的逐版实验卡（`python3 -IB wiki/tools/wiki.py focus|stages|notes|check`）；
-  3. **`bilevel-llm/wiki/`**（连续代谢语言分册）：稳态代谢+付费繁育做功原理、`L1→L4` 全双工心流与 `Arm A/B/C` 主体分辨协议、待拆灰色脚手架清单及 `v5 → v10` 逐版实验卡（`python3 -IB wiki/tools/wiki.py focus|stages|notes|check`）；
+  3. **`bilevel-llm/wiki/`**（连续代谢语言分册）：稳态代谢+付费繁育做功原理、`L1→L4` 全双工心流与 `Arm A/B/C` 主体分辨协议、待拆灰色脚手架清单及 `v5 → v11` 逐版实验卡（`python3 -IB wiki/tools/wiki.py focus|stages|notes|check`）；
   4. **`basic-mind/wiki/`**（3D 身体与语音分册）：亚千字节 3D 断肢自愈、`24-DoF` 灵巧手与 `16 kHz` 内心独白阶段规范、负结果/解释器边界与技术报告封版卡（本地研究主库 `basic_mind/wiki/` 已完整核收 `1P–97P` 共 127 页 + 705 份原件 SHA-256 指纹清零并通过第十二组五轮纠偏；公开仓同步配备轻量只读 `wiki/`）。
 
 ## 核心活页
 
-- [**`pages/focus.md` · 当前主线焦点与在跑实验**](pages/focus.md)：接手或上下文压缩后必读第一页——当前两条主线（具身 `StreamDNA v9.4`、语言 `StreamLM v10`）的核心假设、最新冻结基线、已披露脚手架清单与下一道证伪门禁。
+- [**`pages/focus.md` · 当前主线焦点与在跑实验**](pages/focus.md)：接手或上下文压缩后必读第一页——当前两条主线（具身 `StreamDNA v9.4`、语言 `StreamLM v10 → v11`）的核心假设、最新冻结基线、已披露脚手架清单与下一道证伪门禁。
 - [**`pages/ledger.md` · 跨仓证据与硬反例总账本**](pages/ledger.md)：按版本记录每一轮改变了什么假设、盲测 FP64 核心指标、对应 commit 指纹，以及所有踩过的物理深坑与证伪结论（严禁重蹈已证伪路线）。
 - [**`pages/roadmap.md` · 论文矩阵、数学不变量与长期路线**](pages/roadmap.md)：1 篇旗舰大论文 + 1 篇正式论文 + 2 篇技术报告的定稿边界、四条局部尺度不变律（Scale-Invariance Laws），以及通往大规模稀疏动态连接组与终身阅读的四道工程关口。
 
