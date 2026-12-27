@@ -15,6 +15,8 @@
 
 ## Overview
 
+> **Governing Thesis (*Intelligence as Online Adaptability*)**: *Intelligence is not static stored knowledge, nor an archive of frozen world facts, but the rate of online adaptation per unit of physical consequence; every bit of information encoded inside a compact digital genome exists solely to maximize online adaptability across arbitrarily scaled, unseen runtime worlds.*
+
 Modern deep learning scales **static network weights** via offline global backpropagation, while learned-optimizer work (e.g., VeLO) scales *global-gradient* update rules. Inspired by the biological **genomic bottleneck** (Zador, 2019) and 35 years of evolved/meta-learned local synaptic plasticity (`Bengio 1990`, `Miconi 2018`, `Najarro & Risi 2020`, `VSML 2021`), this research program investigates an orthogonal scaling paradigm: **scaling compact, backprop-free *local* optimizers (`252 B – 16 KB` of immutable rule parameters)** across runtime network width, depth, metabolic sparsity regimes, ecological complexity, and genome capacity itself.
 
 At deployment, networks initialize with zero or random untuned synapses and adapt strictly locally online (**zero inner-loop backpropagation, zero Softmax, zero tokenizers in embodied/byte streams, zero runtime `malloc` in C++ cores**). Every claim is backed by automated leakage/invariance/mutation-trap suites, SHA-256 checkpoint manifests, unfiltered all-seed reporting (`ddof = 1`), and explicit disclosure of negative results and transfer boundaries.

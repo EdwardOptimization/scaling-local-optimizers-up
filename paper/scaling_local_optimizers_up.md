@@ -25,6 +25,8 @@ Modern deep learning scales *static network weights* trained offline via global 
 
 ## 1. Architectural Progression: From Macro-Pathways to `Pure-2-Cell`
 
+> **Governing Thesis (*Intelligence as Online Adaptability*)**: *Intelligence is not static stored knowledge, nor an archive of frozen world facts, but the rate of online adaptation per unit of physical consequence; every bit of information encoded inside a compact digital genome exists solely to maximize online adaptability across arbitrarily scaled, unseen runtime worlds.*
+
 | Repository & Document | Genome Architecture | Runtime Substrate | Primary Empirical Discovery |
 |---|---|---|---|
 | **`bilevel-llm`** (Technical Report) | 3-Cell Predictive Stack (`1.04–16.04 KB`) | PyTorch `no_grad` (`D = 64 → 4,096`) | `64×` width power laws ($R^2 = 0.9981$); peripheral-free `Byte-256 4.432 BPB`; `4–8 KB` stationary saturation |
