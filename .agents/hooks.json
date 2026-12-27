@@ -1,0 +1,16 @@
+{
+  "bitter-lesson-three-gates": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB ../tools/bitter_lesson_gate.py --mode agy-hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
