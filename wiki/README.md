@@ -11,6 +11,7 @@
 ## 核心活页
 
 - [**`pages/focus.md` · 当前主线焦点与最近决定**](pages/focus.md)：接手或上下文压缩后必读第一页——总纲“在线适应性”公理、现阶段 100% 聚焦**单脑智人级 DNA 演化**的战略定调、语言演化厂**路线 B 多尺度新标杆 `StreamLM v23`（`37b43bf`，零核心改动通过 `[BL-Gate-3]`：盲外推 `2k +1,104.1 / 4k +955.1 / 16k +527.1`，与单尺度 `v16` 显式分轨）**及单脑体检实飞线 `IFT-1–IFT-11`（正推进与具身线 `h_bnd` + 自由咿呀 + 首次边翻转合龙的 `StreamLM v24`）。
+- [**`pages/critique.md` · 项目经验与 PI 挑刺视角**](pages/critique.md)：提炼自项目实战纠偏的 **5 把挑刺手术刀**（查隐形 `argmax`/两本假账、还原零均值正交线性代数、严守涌现式 Scaling Law 禁监督斜率差、区分真实物理因果与生物产道包袱、单脑优先与亚阈值连续前兆判奇点 $N_c$），开新版本前必做一次反向找茬。
 - [**`pages/mechanisms.md` · 跨仓已验真核心物理机制库**](pages/mechanisms.md)：按底层物理问题（内源咿呀发声 `h_bnd` 读出、共享空气轮流跟读、静默多跳与首次边翻转、闭环主动感知、千倍扩脑六不变量、断肢自愈）索引具身线与语言线已解机制，防止跨仓重复造轮子或遗忘已解方案。
 - [**`pages/ledger.md` · 跨仓证据与硬反例总账本**](pages/ledger.md)：按版本记录每一轮改变了什么假设、盲测 FP64 核心指标、对应 commit 指纹，以及所有踩过的物理深坑与证伪结论（严禁重蹈已证伪路线）。
 - [**`pages/roadmap.md` · 论文矩阵、数学不变量与长期路线**](pages/roadmap.md)：1 篇旗舰大论文 + 1 篇正式论文 + 2 篇技术报告的定稿边界、局部尺度不变律，以及单脑智人级 DNA 演化的下一阶靶心。
@@ -21,6 +22,7 @@
 
 ```bash
 python3 -IB wiki/tools/wiki.py focus          # 查看跨仓实时焦点 + 本地多 Agent 协作拓扑
+python3 -IB wiki/tools/wiki.py critique       # 查看项目经验与 PI 挑刺五刀（新方案开题反向找茬）
 python3 -IB wiki/tools/wiki.py mechanisms     # 查看跨仓已验真物理机制库（防遗忘已解机制）
 python3 -IB wiki/tools/wiki.py prior 发声 模仿 # 跨四仓联邦检索已解机制、实验卡结论与反例
 python3 -IB wiki/tools/wiki.py ledger         # 查看跨仓实验证据与硬反例总账本

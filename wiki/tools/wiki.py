@@ -139,8 +139,8 @@ def cmd_prior(terms: list[str], limit: int = 12) -> int:
                         if len(snippet) > 180:
                             snippet = snippet[:177] + "..."
                         line_hits.append(f"L{lineno}: {snippet}")
-            # Boost mechanisms.md so solved cross-repo physical patterns surface first
-            mech_boost = 2 if path.name == "mechanisms.md" else 0
+            # Boost mechanisms.md / critique.md so solved cross-repo patterns & pitfalls surface first
+            mech_boost = 2 if path.name in ("mechanisms.md", "critique.md") else 0
             rel_w = path.relative_to(wdir.parent).as_posix()
             scored_docs.append(
                 (matched_terms + mech_boost, total_occ, repo_name, rel_w, title, verdict, line_hits)
@@ -204,7 +204,7 @@ def main() -> int:
     cmd = args[0] if args else "focus"
     if cmd == "focus":
         return cmd_show("focus", include_local=True)
-    if cmd in ("mechanisms", "ledger", "roadmap"):
+    if cmd in ("critique", "mechanisms", "ledger", "roadmap"):
         return cmd_show(cmd, include_local=False)
     if cmd == "agents":
         if LOCAL_OPS.exists():
@@ -218,7 +218,7 @@ def main() -> int:
         return cmd_search(args[1:])
     if cmd == "check":
         return cmd_check()
-    print("Commands: focus | mechanisms | prior <kw...> | ledger | roadmap | agents | search <kw...> | check", file=sys.stderr)
+    print("Commands: focus | critique | mechanisms | prior <kw...> | ledger | roadmap | agents | search <kw...> | check", file=sys.stderr)
     return 1
 
 
