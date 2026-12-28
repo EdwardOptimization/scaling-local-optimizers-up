@@ -11,18 +11,21 @@
 ## 核心活页
 
 - [**`pages/focus.md` · 当前主线焦点与最近决定**](pages/focus.md)：接手或上下文压缩后必读第一页——总纲“在线适应性”公理、现阶段 100% 聚焦**单脑智人级 DNA 演化**的战略定调、语言演化厂基线 `StreamLM v16–v17, v22`（路线 B `v23` 在跑）与单脑体检实飞线 `IFT-1–IFT-11`（`IFT-10` `1.00 GiB` NVMe `1.05×` 零皮层衰减；`IFT-11` 证真 `v22` 闭环两步主动查询较开环 Yoked 净胜 `+36.5 pp`，并诚实坐实“首次零反馈多跳 `Δ_swap≈0`”与“听讲声带钳位依赖 `42–100%`”两大 `StreamLM v24` 演化主攻靶心）。
+- [**`pages/mechanisms.md` · 跨仓已验真核心物理机制库**](pages/mechanisms.md)：按底层物理问题（内源咿呀发声 `h_bnd` 读出、共享空气轮流跟读、静默多跳与首次边翻转、闭环主动感知、千倍扩脑六不变量、断肢自愈）索引具身线与语言线已解机制，防止跨仓重复造轮子或遗忘已解方案。
 - [**`pages/ledger.md` · 跨仓证据与硬反例总账本**](pages/ledger.md)：按版本记录每一轮改变了什么假设、盲测 FP64 核心指标、对应 commit 指纹，以及所有踩过的物理深坑与证伪结论（严禁重蹈已证伪路线）。
-- [**`pages/roadmap.md` · 论文矩阵、数学不变量与长期路线**](pages/roadmap.md)：1 篇旗舰大论文 + 1 篇正式论文 + 2 篇技术报告的定稿边界、四条局部尺度不变律（Scale-Invariance Laws），以及通往大规模稀疏动态连接组与终身阅读的四道工程关口。
+- [**`pages/roadmap.md` · 论文矩阵、数学不变量与长期路线**](pages/roadmap.md)：1 篇旗舰大论文 + 1 篇正式论文 + 2 篇技术报告的定稿边界、局部尺度不变律，以及单脑智人级 DNA 演化的下一阶靶心。
 
-## 快速检索命令（零第三方依赖）
+## 快速检索命令（零第三方依赖 · 支持跨四仓联邦查重 `prior`）
 
-在 `scaling-local-optimizers-up` 仓库根目录运行：
+在 `scaling-local-optimizers-up`（或子仓）根目录运行：
 
 ```bash
 python3 -IB wiki/tools/wiki.py focus          # 查看跨仓实时焦点 + 本地多 Agent 协作拓扑
+python3 -IB wiki/tools/wiki.py mechanisms     # 查看跨仓已验真物理机制库（防遗忘已解机制）
+python3 -IB wiki/tools/wiki.py prior 发声 模仿 # 跨四仓联邦检索已解机制、实验卡结论与反例
 python3 -IB wiki/tools/wiki.py ledger         # 查看跨仓实验证据与硬反例总账本
 python3 -IB wiki/tools/wiki.py roadmap        # 查看论文布局与第一性原理扩容路线
-python3 -IB wiki/tools/wiki.py search muP     # 多关键词全文交集检索（如: search v9.4 S6）
+python3 -IB wiki/tools/wiki.py search muP     # 本仓全文交集检索
 python3 -IB wiki/tools/wiki.py check          # 校验 Markdown 相对链接完整性与路径卫生门禁
 ```
 
