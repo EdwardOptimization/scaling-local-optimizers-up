@@ -30,7 +30,8 @@
      1. **首次零反馈关系推演与关键边翻转（First-Shot Zero-Feedback & Critical-Edge Swap $D$）**——禁止同题反复奖惩试错背答案；
      2. **真实感官-运动边界自校准（`x_ext[OFF_PHON] ≡ 0` 纯耳蜗输入 + 婴儿咿呀发声听回声 + `1:1` 老师教一句、个体跟读一句）**——切除听讲期外部声带强钳位；
      3. **跨词保序工作记忆（FIFO vs LIFO Compositional Working Memory）**——在 `K=4` 向量胞体已保住 `6` 拍前首词的基础上攻克正序组合读出；
-     4. **闭环主动交互（$a_t \to o_{t+1}$ Action-Changes-Observation）**——个体主动试探/提问动作因果改变下一拍环境观测。
+     4. **闭环主动交互（$a_t \to o_{t+1}$ Action-Changes-Observation）**——个体主动试探/提问动作因果改变下一拍环境观测；
+     5. **跨脑宽与脑深的规模斜率直接入演化目标（Width × Depth Scaling-Slope Evolution，`v24+` 主线）**——将连续无分支皮层深度 $r_i \in [0, D_{\text{cort}})$ 与脑宽 $N$ 共同纳入同难度配对演化评估（$J = \bar{F} + \lambda_{\text{slope}}(F_{(N_2, D_2)} - F_{(N_1, D_1)}) \equiv 0.15 F_{\text{small}} + 0.85 F_{\text{large}}$），使“随脑宽与脑深放大而加速变强”的斜率本身成为 DNA 的第一性达尔文目标，并在未见更高脑宽（`2k/4k/16k`）与未见更深皮层（`D_cort = 4`）上做二维盲外推检验。
    - **远期终局系统乘数（Phase 2 · 待单体 DNA 具备智人级能力后启用）**：保留硅基原生 `< 330 ms` 成年连接组分叉（`fork_from()`，不套用生物新生儿 `W=0` 抹除限制）平行探索物理前沿并经真实语音汇流（`IFT-8/9` 已完成机制验证封存）。
 
 ---
