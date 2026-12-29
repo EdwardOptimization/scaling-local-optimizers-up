@@ -6,7 +6,7 @@
 
 1. **旗舰总纲大论文（`scaling-local-optimizers-up` · 核心科学命题固定不变）**
    - **开篇第一公理（Governing Thesis）**：**“智能的本质不是静态存储的知识，而是单位物理后果下的在线适应率；紧凑数字 DNA 中的每一个比特，都只为最大化在线适应性而存在。”**（*Intelligence is not static stored knowledge, but the rate of online adaptation per unit of physical consequence; every bit of information encoded inside a compact digital genome exists solely to maximize online adaptability across arbitrarily scaled, unseen runtime worlds.*）
-   - **定位**：纯粹聚焦并系统证立 **“缩放局部无反传学习规则（Scaling Compact Local Optimizers Up）”** 这一正交于“离线缩放静态权重”和“缩放全局梯度优化器（VeLO）”的基础科学第三范式（不混入下游硬件系统应用叙事，保持核心主线极度干净纯粹）。
+   - **定位**：纯粹聚焦并系统证立 **“把局部无反传优化器规模化放大（Scaling Local Optimizers Up）”** 这一正交于“离线缩放静态权重”和“缩放全局梯度优化器（VeLO）”的基础科学第三范式（不混入下游硬件系统应用叙事，保持核心主线极度干净纯粹）。
    - **核心支柱**：① 跨语言（`64×`、`252×` 直至零 `N_hid` `1,020×` `268.4M` 突触）与具身（`32×` 及 `v9.4` 事件能耗隐藏层正扩容）的零重训规模定律、完备活动度 $\mu$P 与逆米尔斯比稳态增益定律；② 稳态代谢预算 + 做功导出（萨瓦纳多跳食物链）对 Next-Token CE 及 KV-Cache 在非平稳流上的压倒性在线覆写与多跳推理涌现；③ 从固定分层/门控一路做减法到零拐杖同质 `Pure-2-Cell`（`1–4 KB`）的脚手架切除链与同质端口电流不变律（`M = 8 → 96` 零重训泛化）；④ 环境复杂度与按需中性基因倍增（`H → 2H`）的耦合饱和定律。
    - **待合入旗舰大论文修订版的核心文献对比**：① **Najarro & Risi (NeurIPS 2020, `arXiv:2007.02686`)**（当前 [scaling_local_optimizers_up.tex](../../paper/scaling_local_optimizers_up.tex) 与具身篇已收录 `\cite{najarro2020}`，修订时强化核心对比：其为每条突触单独演化 ABCD 系数致基因组按 $O(N^2)$ 膨胀、无法改变 $N$ 零重训扩容，而本文共享 `< 2.6 KB` $O(1)$ 同质 `Pure-2-Cell` 实现跨三个数量级零重训扩容）；② **新增必引 Confavreux, Agnes, Zenke, Sprekeler & Vogels (*PLOS Computational Biology*, 2025, `10.1371/journal.pcbi.1012910`)**（用演化策略在含 E/I 的递归脉冲网络中元学习多类型协同可塑性并揭示规则简并性，同时明确暴露“靠人工设计内部合理性先验正则 Loss 难以随复杂度扩展”的瓶颈——恰好与本文“零人工内部正则 Loss、仅靠外部物理能量账本与多阶段生态自然涌现稳态及长程推理”形成正面对照）。
 2. **具身方向正式论文（`streamdna` · 实验已于 `v9.4` 封版）**
